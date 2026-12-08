@@ -1,0 +1,22 @@
+name: Claude Code Router
+description: Server-side model gateway with optional Codex device sign-in.
+version: "1.0.0"
+slug: claude_code_router
+arch:
+  - amd64
+  - aarch64
+startup: application
+boot: manual
+init: true
+ports:
+  3458/tcp: 3458
+  3456/tcp: 3456
+ports_description:
+  3458/tcp: Router management interface
+  3456/tcp: Model gateway
+options:
+  management_token: ""
+  codex_device_login: false
+schema:
+  management_token: password
+  codex_device_login: bool

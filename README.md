@@ -2,6 +2,8 @@
 
 This local Home Assistant app runs an SSH and SFTP server for the Code tab in Claude Desktop. It uses a regular Linux account named `claude` with a persistent home at `/data/claude`. The app has no Home Assistant configuration, media, or backup mounts. Claude Desktop installs Claude Code into the SSH environment when it connects. Model requests still use your Claude account.
 
+The repository also contains [Claude Code Router](claude_code_router/DOCS.md), a separate app for routing model requests and signing into Codex on your server.
+
 ## Install the app
 
 1. In Home Assistant, open **Settings → Apps → Install app**. In the three-dot menu, choose **Repositories** and add `https://github.com/esmaelea/ha-claude-desktop-ssh`.

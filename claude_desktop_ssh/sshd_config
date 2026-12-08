@@ -1,0 +1,18 @@
+Port 22
+HostKey /data/ssh/ssh_host_ed25519_key
+Subsystem sftp internal-sftp
+AllowUsers claude
+PermitRootLogin no
+PubkeyAuthentication yes
+AuthenticationMethods publickey
+AuthorizedKeysFile /etc/ssh/claude_authorized_keys/%u
+StrictModes yes
+PasswordAuthentication no
+KbdInteractiveAuthentication no
+PermitEmptyPasswords no
+UsePAM no
+AllowAgentForwarding no
+AllowTcpForwarding local
+X11Forwarding no
+GatewayPorts no
+PermitTunnel no

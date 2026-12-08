@@ -1,0 +1,18 @@
+name: Claude Desktop SSH
+description: A separate SSH workspace for the Code tab in Claude Desktop.
+version: "1.0.0"
+slug: claude_desktop_ssh
+arch:
+  - amd64
+  - aarch64
+startup: application
+boot: manual
+init: true
+ports:
+  22/tcp: 2222
+ports_description:
+  22/tcp: SSH and SFTP from your computer
+options:
+  ssh_public_key: ""
+schema:
+  ssh_public_key: str

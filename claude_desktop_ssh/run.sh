@@ -26,5 +26,7 @@ if [ ! -f /data/ssh/ssh_host_ed25519_key ]; then
 fi
 
 /usr/sbin/sshd -t -f /etc/ssh/claude_sshd_config
+printf '%s\n' 'SSH host key fingerprint (compare with your SSH client):'
+ssh-keygen -l -E sha256 -f /data/ssh/ssh_host_ed25519_key.pub
 printf '%s\n' 'SSH and SFTP are ready for the claude user.'
 exec /usr/sbin/sshd -D -e -f /etc/ssh/claude_sshd_config

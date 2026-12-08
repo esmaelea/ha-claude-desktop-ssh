@@ -13,12 +13,12 @@ This local Home Assistant app runs an SSH and SFTP server for the Code tab in Cl
    Get-Content "$env:USERPROFILE\.ssh\ha_claude.pub"
    ```
 4. Copy the public key line starting with `ssh-ed25519` into the app's **Configuration → ssh_public_key**. Save and start the app. The default port is `2222`. If that port is already in use, choose a free port in the app's **Network** configuration. Keep the SSH port on your LAN.
-5. Test the connection from PowerShell. Use your Home Assistant IP address if `homeassistant.local` does not resolve.
+5. In the app’s **Log** tab, find the `SHA256:` host key fingerprint. Test the connection from PowerShell. Use your Home Assistant IP address if `homeassistant.local` does not resolve.
    ```powershell
    ssh -p 2222 -i "$env:USERPROFILE\.ssh\ha_claude" claude@homeassistant.local "id -un; pwd"
    sftp -P 2222 -i "$env:USERPROFILE\.ssh\ha_claude" claude@homeassistant.local
    ```
-   The first command should print `claude` and `/data/claude`. The second should open an `sftp>` prompt. Type `exit` to close it.
+   On the first connection, accept the SSH host key only if its fingerprint matches the app log. The first command should print `claude` and `/data/claude`. The second should open an `sftp>` prompt. Type `exit` to close it.
 
 ## Connect Claude Desktop
 

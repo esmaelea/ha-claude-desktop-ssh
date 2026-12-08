@@ -1,6 +1,6 @@
 name: Claude Desktop SSH
 description: A separate SSH workspace for the Code tab in Claude Desktop.
-version: "1.0.0"
+version: "1.0.1"
 slug: claude_desktop_ssh
 arch:
   - amd64
